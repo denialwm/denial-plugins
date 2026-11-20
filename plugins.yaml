@@ -2,3 +2,5 @@ schema: 1
 plugins:
   - git: https://github.com/denialwm/denial-plugins.git
     path: plugins/denial_taskbar
+  - git: https://github.com/denialwm/denial-plugins.git
+    path: plugins/denial_window_frames
