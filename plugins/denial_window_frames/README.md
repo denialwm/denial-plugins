@@ -4,14 +4,14 @@ Windows-style frames for every decorated window on the reference desktop. Its
 annotated `WindowFramesPlugin` implements the public `ShellWindowFrame`
 contract.
 
-- A 32-logical-pixel title bar with the application's icon and the window's
+- A 40-logical-pixel title bar with the application's icon and the window's
   title, and a 1-pixel border on the other three sides. A maximized window
   keeps the title bar and has no border.
 - Minimize, maximize or restore, and close buttons at the right end. The close
   button turns red under the pointer.
-- Press the title bar with the primary mouse button to move the window. Double
-  click it, or double tap it, to maximize or restore.
-- Press the top edge of the title bar, a border or a corner to resize.
+- Drag the title bar, with the primary mouse button or a finger, to move the
+  window. Double click it, or double tap it, to maximize or restore.
+- Drag the top edge of the title bar, a border or a corner to resize.
 - Light and dark colours follow the shell theme; a window without the keyboard
   has a dimmed title.
 - Windows that draw their own title bar, and fullscreen windows, have no

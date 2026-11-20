@@ -35,7 +35,7 @@ class _WindowsWindowFrameState extends ConsumerState<WindowsWindowFrame> {
   /// How far along an edge a corner reaches.
   static const _resizeCorner = 10.0;
 
-  static const _iconSize = 16.0;
+  static const _iconSize = 18.0;
 
   final _clicks = DoubleClick();
 
@@ -63,19 +63,17 @@ class _WindowsWindowFrameState extends ConsumerState<WindowsWindowFrame> {
       _toggleMaximized();
       return;
     }
-    if (mouse) {
-      // The compositor takes the press over and moves the window itself.
-      _bridge.beginWindowMove(_window);
-    } else {
-      widget.frame.services.activateWindow(_window.objectId);
-    }
+    // The compositor takes the press over, a button or a finger, raises the
+    // window and moves it itself.
+    _bridge.beginWindowMove(_window);
   }
 
   void _resizePressed(PointerDownEvent event, DenialWindowResizeEdge edge) {
     if (event.kind == PointerDeviceKind.mouse &&
-        event.buttons == kPrimaryMouseButton) {
-      _bridge.beginWindowResize(_window, edge);
+        event.buttons != kPrimaryMouseButton) {
+      return;
     }
+    _bridge.beginWindowResize(_window, edge);
   }
 
   @override
@@ -135,7 +133,7 @@ class _WindowsWindowFrameState extends ConsumerState<WindowsWindowFrame> {
                     onPointerDown: _titlePressed,
                     child: Row(
                       children: [
-                        const SizedBox(width: 10.0),
+                        const SizedBox(width: 12.0),
                         SizedBox.square(
                           dimension: _iconSize,
                           child: frame.services.buildApplicationIcon(
@@ -152,7 +150,7 @@ class _WindowsWindowFrameState extends ConsumerState<WindowsWindowFrame> {
                             overflow: TextOverflow.ellipsis,
                             style: DefaultTextStyle.of(context).style.copyWith(
                               color: colors.text,
-                              fontSize: 12.0,
+                              fontSize: 13.0,
                               fontWeight: FontWeight.w400,
                               decoration: TextDecoration.none,
                             ),

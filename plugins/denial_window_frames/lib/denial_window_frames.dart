@@ -14,7 +14,7 @@ final class WindowFramesPlugin implements ShellWindowFrame {
   const WindowFramesPlugin();
 
   /// The title bar, with the border above it.
-  static const titleBarHeight = 32.0;
+  static const titleBarHeight = 40.0;
 
   /// The border on the other three sides.
   static const border = 1.0;
