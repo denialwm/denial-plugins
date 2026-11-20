@@ -11,7 +11,10 @@ contract.
   button turns red under the pointer.
 - Drag the title bar, with the primary mouse button or a finger, to move the
   window. Double click it, or double tap it, to maximize or restore.
-- Drag the top edge of the title bar, a border or a corner to resize.
+- Drag the top edge of the title bar, a border or a corner to resize. An
+  invisible band 12 logical pixels wide around the window resizes it too, so
+  a finger can; the pointer shows the resize cursor there. A maximized window
+  has no band.
 - Light and dark colours follow the shell theme; a window without the keyboard
   has a dimmed title.
 - Windows that draw their own title bar, and fullscreen windows, have no

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:denial_flutter_sdk/platform.dart';
-import 'package:denial_flutter_sdk/rendering.dart' show ShellMouseCursors;
 import 'package:denial_flutter_sdk/shell_theme.dart';
 import 'package:denial_flutter_sdk/state.dart' show denialBridgeProvider;
 import 'package:denial_flutter_sdk/window_frames.dart';
@@ -12,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'caption_button.dart';
 import 'double_click.dart';
 import 'frame_colors.dart';
+import 'resize_zone.dart';
 
 /// One window's frame: the border, and a title bar with the application's
 /// icon, the title and the caption buttons.
@@ -66,14 +66,6 @@ class _WindowsWindowFrameState extends ConsumerState<WindowsWindowFrame> {
     // The compositor takes the press over, a button or a finger, raises the
     // window and moves it itself.
     _bridge.beginWindowMove(_window);
-  }
-
-  void _resizePressed(PointerDownEvent event, DenialWindowResizeEdge edge) {
-    if (event.kind == PointerDeviceKind.mouse &&
-        event.buttons != kPrimaryMouseButton) {
-      return;
-    }
-    _bridge.beginWindowResize(_window, edge);
   }
 
   @override
@@ -190,103 +182,77 @@ class _WindowsWindowFrameState extends ConsumerState<WindowsWindowFrame> {
     );
   }
 
-  /// Where a press resizes the window: the borders, and a band along the top
-  /// of the title bar. Corners come last, over the edges they join.
+  /// Where a press on the frame itself resizes the window: the borders, and
+  /// a band along the top of the title bar. Corners come last, over the edges
+  /// they join. The band outside the frame is [WindowsFrameReach].
   List<Widget> _resizeZones(DenialWindowFrameMargins margins) {
-    Widget zone({
-      double? left,
-      double? top,
-      double? right,
-      double? bottom,
-      double? width,
-      double? height,
-      required MouseCursor cursor,
-      required DenialWindowResizeEdge edge,
-    }) {
-      return Positioned(
-        left: left,
-        top: top,
-        right: right,
-        bottom: bottom,
-        width: width,
-        height: height,
-        child: MouseRegion(
-          cursor: cursor,
-          child: Listener(
-            behavior: HitTestBehavior.opaque,
-            onPointerDown: (event) => _resizePressed(event, edge),
-          ),
-        ),
-      );
-    }
-
     return [
-      zone(
+      ResizeZone(
+        window: _window,
+        edge: DenialWindowResizeEdge.top,
         left: 0.0,
         top: 0.0,
         right: 0.0,
         height: _resizeBand,
-        cursor: ShellMouseCursors.verticalResize,
-        edge: DenialWindowResizeEdge.top,
       ),
       if (margins.bottom > 0.0)
-        zone(
+        ResizeZone(
+          window: _window,
+          edge: DenialWindowResizeEdge.bottom,
           left: 0.0,
           right: 0.0,
           bottom: 0.0,
           height: margins.bottom,
-          cursor: ShellMouseCursors.verticalResize,
-          edge: DenialWindowResizeEdge.bottom,
         ),
       if (margins.left > 0.0)
-        zone(
+        ResizeZone(
+          window: _window,
+          edge: DenialWindowResizeEdge.left,
           left: 0.0,
           top: 0.0,
           bottom: 0.0,
           width: margins.left,
-          cursor: ShellMouseCursors.horizontalResize,
-          edge: DenialWindowResizeEdge.left,
         ),
       if (margins.right > 0.0)
-        zone(
+        ResizeZone(
+          window: _window,
+          edge: DenialWindowResizeEdge.right,
           top: 0.0,
           right: 0.0,
           bottom: 0.0,
           width: margins.right,
-          cursor: ShellMouseCursors.horizontalResize,
-          edge: DenialWindowResizeEdge.right,
         ),
-      zone(
-        left: 0.0,
-        top: 0.0,
-        width: _resizeCorner,
-        height: _resizeCorner,
-        cursor: ShellMouseCursors.diagonalNwSeResize,
+      ResizeZone(
+        window: _window,
         edge: DenialWindowResizeEdge.topLeft,
+        left: 0.0,
+        top: 0.0,
+        width: _resizeCorner,
+        height: _resizeCorner,
       ),
-      zone(
+      ResizeZone(
+        window: _window,
+        edge: DenialWindowResizeEdge.topRight,
         top: 0.0,
         right: 0.0,
         width: _resizeCorner,
         height: _resizeCorner,
-        cursor: ShellMouseCursors.diagonalNeSwResize,
-        edge: DenialWindowResizeEdge.topRight,
       ),
-      zone(
+      ResizeZone(
+        window: _window,
+        edge: DenialWindowResizeEdge.bottomLeft,
         left: 0.0,
         bottom: 0.0,
         width: _resizeCorner,
         height: _resizeCorner,
-        cursor: ShellMouseCursors.diagonalNeSwResize,
-        edge: DenialWindowResizeEdge.bottomLeft,
       ),
-      zone(
+      ResizeZone(
+        window: _window,
+        edge: DenialWindowResizeEdge.bottomRight,
         right: 0.0,
         bottom: 0.0,
         width: _resizeCorner,
         height: _resizeCorner,
-        cursor: ShellMouseCursors.diagonalNwSeResize,
-        edge: DenialWindowResizeEdge.bottomRight,
       ),
     ];
   }
