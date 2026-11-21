@@ -663,7 +663,7 @@ class _WindowButtonState extends State<_WindowButton>
     );
     final chinese = Localizations.localeOf(context).languageCode == 'zh';
     final colors = Theme.of(context).colorScheme;
-    const radius = BorderRadius.all(Radius.circular(8));
+    final radius = BorderRadius.circular(context.shellTheme.panelRadius);
     return ShellInputRegion(
       debugLabel: 'Taskbar application menu',
       pointerPolicy: ShellPointerPolicy.fullScene,

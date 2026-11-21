@@ -137,7 +137,7 @@ class _TaskbarTrayState extends ConsumerState<TaskbarTray> {
     );
     final services = ShellServicesScope.of(context);
     final colors = Theme.of(context).colorScheme;
-    const radius = BorderRadius.all(Radius.circular(8));
+    final radius = BorderRadius.circular(context.shellTheme.panelRadius);
     return ShellInputRegion(
       debugLabel: 'Taskbar tray flyout',
       pointerPolicy: ShellPointerPolicy.fullScene,
