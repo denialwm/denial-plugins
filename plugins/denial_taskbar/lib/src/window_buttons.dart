@@ -262,13 +262,11 @@ class _WindowButtonsState extends ConsumerState<WindowButtons> {
                       children: [
                         SizedBox(width: launcherWidth, child: widget.launcher),
                         if (error != null)
-                          Tooltip(
-                            message: error,
-                            child: Icon(
-                              Icons.error_outline,
-                              color: Theme.of(context).colorScheme.error,
-                              size: 24,
-                            ),
+                          Icon(
+                            Icons.error_outline,
+                            semanticLabel: error,
+                            color: Theme.of(context).colorScheme.error,
+                            size: 24,
                           ),
                         if (_keys.isNotEmpty) ...[
                           const SizedBox(width: 8),

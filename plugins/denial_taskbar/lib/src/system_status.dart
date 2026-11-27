@@ -28,22 +28,18 @@ class TaskbarNetwork extends ConsumerWidget {
       network?.ssid ?? strings.notConnected,
       if (network != null) _percent(strings, network.strength / 100),
     ].join(', ');
-    return Tooltip(
-      message: label,
-      excludeFromSemantics: true,
-      child: Semantics(
-        label: label,
-        image: true,
-        child: SizedBox(
-          width: 44,
-          height: 44,
-          child: Center(
-            child: WifiStatusIcon(
-              active: network != null,
-              strength: network?.strength ?? 0,
-              color: taskbarForeground(context),
-              size: 22,
-            ),
+    return Semantics(
+      label: label,
+      image: true,
+      child: SizedBox(
+        width: 44,
+        height: 44,
+        child: Center(
+          child: WifiStatusIcon(
+            active: network != null,
+            strength: network?.strength ?? 0,
+            color: taskbarForeground(context),
+            size: 22,
           ),
         ),
       ),
@@ -113,10 +109,10 @@ class _TaskbarVolumeState extends ConsumerState<TaskbarVolume> {
         overlayChildBuilder: (context, layout) =>
             _buildFlyout(context, layout, bounds, volume),
         child: Semantics(
+          label: label,
           expanded: _portal.isShowing,
           child: IconButton(
             focusNode: _buttonFocus,
-            tooltip: label,
             onPressed: () {
               if (_portal.isShowing) {
                 _close();

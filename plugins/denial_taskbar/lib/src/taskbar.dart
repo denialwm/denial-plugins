@@ -42,9 +42,6 @@ class WindowsTaskbar extends StatelessWidget {
       ),
       splashFactory: NoSplash.splashFactory,
       visualDensity: VisualDensity.compact,
-      tooltipTheme: const TooltipThemeData(
-        waitDuration: Duration(milliseconds: 600),
-      ),
     );
   }
 
@@ -275,57 +272,51 @@ class _Workspaces extends StatelessWidget {
                   if (active) strings.workspaceActive,
                   occupied ? strings.workspaceOccupied : strings.workspaceEmpty,
                 ].join(', ');
-                return Tooltip(
-                  message: label,
-                  excludeFromSemantics: true,
-                  child: InkWell(
-                    onTap: () => services.switchWorkspace(
-                      monitorId: monitorId,
-                      workspaceId: id,
-                    ),
-                    borderRadius: BorderRadius.circular(4),
-                    mouseCursor: services.linkCursor,
-                    child: Semantics(
-                      label: label,
-                      selected: active,
-                      button: true,
-                      child: ExcludeSemantics(
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: active
-                                ? foreground.withValues(alpha: 0.14)
-                                : null,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    strings.numberValue(id),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelLarge
-                                        ?.copyWith(color: foreground),
-                                  ),
+                return InkWell(
+                  onTap: () => services.switchWorkspace(
+                    monitorId: monitorId,
+                    workspaceId: id,
+                  ),
+                  borderRadius: BorderRadius.circular(4),
+                  mouseCursor: services.linkCursor,
+                  child: Semantics(
+                    label: label,
+                    selected: active,
+                    button: true,
+                    child: ExcludeSemantics(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: active
+                              ? foreground.withValues(alpha: 0.14)
+                              : null,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  strings.numberValue(id),
+                                  style: Theme.of(context).textTheme.labelLarge
+                                      ?.copyWith(color: foreground),
                                 ),
                               ),
-                              if (occupied)
-                                Positioned(
-                                  bottom: 4,
-                                  child: DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      color: foreground,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: const SizedBox.square(dimension: 3),
+                            ),
+                            if (occupied)
+                              Positioned(
+                                bottom: 4,
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    color: foreground,
+                                    shape: BoxShape.circle,
                                   ),
+                                  child: const SizedBox.square(dimension: 3),
                                 ),
-                            ],
-                          ),
+                              ),
+                          ],
                         ),
                       ),
                     ),
@@ -362,24 +353,26 @@ class _Battery extends StatelessWidget {
       6 => Icons.battery_6_bar_rounded,
       _ => Icons.battery_full_rounded,
     };
-    return IconButton(
-      tooltip: label,
-      onPressed: services.openPowerSettings,
-      style: IconButton.styleFrom(
-        padding: const EdgeInsets.all(4),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-      ),
-      icon: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, color: taskbarForeground(context), size: 24),
-          if (charging)
-            Icon(
-              Icons.bolt_rounded,
-              color: taskbarForeground(context),
-              size: 12,
-            ),
-        ],
+    return Semantics(
+      label: label,
+      child: IconButton(
+        onPressed: services.openPowerSettings,
+        style: IconButton.styleFrom(
+          padding: const EdgeInsets.all(4),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+        ),
+        icon: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: taskbarForeground(context), size: 24),
+            if (charging)
+              Icon(
+                Icons.bolt_rounded,
+                color: taskbarForeground(context),
+                size: 12,
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -396,35 +389,32 @@ class _Clock extends ConsumerWidget {
     return Semantics(
       button: true,
       label: strings.openDashboard,
-      child: Tooltip(
-        message: strings.openDashboard,
-        child: InkWell(
-          onTap: services.toggleDashboard,
-          borderRadius: BorderRadius.circular(4),
-          mouseCursor: services.linkCursor,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerRight,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    strings.time(now),
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: taskbarForeground(context),
-                    ),
+      child: InkWell(
+        onTap: services.toggleDashboard,
+        borderRadius: BorderRadius.circular(4),
+        mouseCursor: services.linkCursor,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerRight,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  strings.time(now),
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: taskbarForeground(context),
                   ),
-                  Text(
-                    strings.shortDate(now),
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: taskbarForeground(context).withValues(alpha: 0.7),
-                    ),
+                ),
+                Text(
+                  strings.shortDate(now),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: taskbarForeground(context).withValues(alpha: 0.7),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
