@@ -17,8 +17,8 @@ belong in each package's `pubspec.yaml` and annotated Dart libraries.
 
 In Denial's Plugins app, find Taskbar in Discover, select it, and Apply.
 For direct Git installation, paste this repository URL and select the
-`plugins/denial_taskbar` package. Check the current ShellWorkArea selection;
-the taskbar supplies its own bottom work-area provider.
+`plugins/denial_taskbar` package. The taskbar reserves the bottom edge beside
+the top bar's reservation, so both can stay.
 
 The CLI equivalent is:
 
