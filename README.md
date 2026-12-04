@@ -10,6 +10,11 @@ installing one does not enable all packages in this repository.
 | `denial_taskbar` | [`plugins/denial_taskbar`](plugins/denial_taskbar) | Bottom taskbar, application groups and previews, pins, tray, clock, and Show Desktop. |
 | `denial_window_frames` | [`plugins/denial_window_frames`](plugins/denial_window_frames) | Windows-style window frames: title bar with icon and title, minimize, maximize and close buttons. |
 | `denial_heat_glow` | [`plugins/denial_heat_glow`](plugins/denial_heat_glow) | Mostly an example of a quick settings tile, but still cool: the phone's lights take the colour of its heat. |
+| `denial_sums` | [`plugins/denial_sums`](plugins/denial_sums) | An example of launcher search results. Type a sum and press Enter to copy the answer. |
+| `denial_mic_switch` | [`plugins/denial_mic_switch`](plugins/denial_mic_switch) | An example of a quick settings tile. It names the app that uses the microphone and mutes it. |
+| `denial_day_progress` | [`plugins/denial_day_progress`](plugins/denial_day_progress) | An example of a lock screen widget with its own setting. It shows how much of the day, week or year is over. |
+| `denial_focus_timer` | [`plugins/denial_focus_timer`](plugins/denial_focus_timer) | An example of one plugin in several places. A focus timer in the phone's quick settings and the desktop's dashboard. |
+| `denial_floating_apps` | [`plugins/denial_floating_apps`](plugins/denial_floating_apps) | An example of window rules. Apps you name in Settings open floating, outside the tiling layouts. |
 
 `plugins.yaml` is the discovery catalog used by Denial's Plugin Manager.
 It records Git sources and package paths. Dependencies and contribution metadata

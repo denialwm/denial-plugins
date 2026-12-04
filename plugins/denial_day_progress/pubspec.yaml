@@ -1,0 +1,22 @@
+name: denial_day_progress
+description: An example of a lock screen widget with its own setting. It shows how much of the day, week or year is over.
+publish_to: none
+version: 0.0.0
+environment:
+  sdk: ^3.13.0
+  flutter: 3.47.5
+dependencies:
+  denial_sdk: '0.0.0'
+  denial_flutter_sdk: '0.0.0'
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.3.2
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+denial_plugin:
+  schema: 1
+  name: Day progress
+  provides:
+    - contract: package:denial_flutter_sdk/lock_screen.dart#ShellLockWidget
+    - contract: package:denial_flutter_sdk/plugin_settings.dart#ShellSettingsPage

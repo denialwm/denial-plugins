@@ -1,0 +1,22 @@
+name: denial_floating_apps
+description: An example of window rules. Apps you name in Settings open floating, outside the tiling layouts.
+publish_to: none
+version: 0.0.0
+environment:
+  sdk: ^3.13.0
+  flutter: 3.47.5
+dependencies:
+  denial_sdk: '0.0.0'
+  denial_flutter_sdk: '0.0.0'
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.3.2
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+denial_plugin:
+  schema: 1
+  name: Floating apps
+  provides:
+    - contract: package:denial_flutter_sdk/plugin_settings.dart#ShellSettingsPage
+    - contract: package:denial_flutter_sdk/window_rules.dart#ShellWindowRules

@@ -1,0 +1,25 @@
+name: denial_focus_timer
+description: An example of one plugin in several places. A focus timer in the phone's quick settings and the desktop's dashboard.
+publish_to: none
+version: 0.0.0
+environment:
+  sdk: ^3.13.0
+  flutter: 3.47.5
+dependencies:
+  dbus: ^0.7.14
+  material_ui: ^1.4.0
+  denial_sdk: '0.0.0'
+  denial_flutter_sdk: '0.0.0'
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.3.2
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+denial_plugin:
+  schema: 1
+  name: Focus timer
+  provides:
+    - contract: package:denial_flutter_sdk/dashboard.dart#ShellDashboardCard
+    - contract: package:denial_flutter_sdk/dashboard.dart#ShellQuickTile
+    - contract: package:denial_flutter_sdk/plugin_settings.dart#ShellSettingsPage
