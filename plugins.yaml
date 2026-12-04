@@ -4,3 +4,5 @@ plugins:
     path: plugins/denial_taskbar
   - git: https://github.com/denialwm/denial-plugins.git
     path: plugins/denial_window_frames
+  - git: https://github.com/denialwm/denial-plugins.git
+    path: plugins/denial_heat_glow

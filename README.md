@@ -9,6 +9,7 @@ installing one does not enable all packages in this repository.
 | --- | --- | --- |
 | `denial_taskbar` | [`plugins/denial_taskbar`](plugins/denial_taskbar) | Bottom taskbar, application groups and previews, pins, tray, clock, and Show Desktop. |
 | `denial_window_frames` | [`plugins/denial_window_frames`](plugins/denial_window_frames) | Windows-style window frames: title bar with icon and title, minimize, maximize and close buttons. |
+| `denial_heat_glow` | [`plugins/denial_heat_glow`](plugins/denial_heat_glow) | Mostly an example of a quick settings tile, but still cool: the phone's lights take the colour of its heat. |
 
 `plugins.yaml` is the discovery catalog used by Denial's Plugin Manager.
 It records Git sources and package paths. Dependencies and contribution metadata
