@@ -36,6 +36,21 @@ const _neutralGrade = <String, Object>{
   'gain': <double>[0.0, 0.0, 0.0],
 };
 
+/// A grade that is not quite zero, so deniald keeps a desktop look loaded.
+/// Gaining or losing the desktop look rebuilds every output pool; keeping a
+/// look present means switching night mode never rebuilds them.
+const _offGrade = <String, Object>{
+  'exposure': 0.000001,
+  'contrast': 0.0,
+  'saturation': 0.0,
+  'vibrance': 0.0,
+  'temperature': 0.0,
+  'tint': 0.0,
+  'lift': <double>[0.0, 0.0, 0.0],
+  'gamma': <double>[0.0, 0.0, 0.0],
+  'gain': <double>[0.0, 0.0, 0.0],
+};
+
 /// A warm, dimmed white balance for night use: less blue in the highlights
 /// and midtones, a touch less green, and a slightly darker picture. It stays
 /// in deniald's matrix and curves stages, so it costs no extra 3D table.
@@ -132,8 +147,10 @@ final class NightModeController extends Notifier<bool> {
       final saved = _savedGrade.read(ref.read(shellSettingsProvider));
       if (saved.isEmpty) {
         // Remember the user's own desktop look before tinting over it. On a
-        // restart with an existing saved look, keep that original.
-        _save(_savedGrade, jsonEncode(grade));
+        // restart with an existing saved look, keep that original. A neutral
+        // grade becomes _offGrade so the desktop look stays present.
+        final base = _sameGrade(grade, _neutralGrade) ? _offGrade : grade;
+        _save(_savedGrade, jsonEncode(base));
       }
       try {
         await bridge.writeColorGrade(grade: _nightGrade, save: true);
@@ -148,7 +165,12 @@ final class NightModeController extends Notifier<bool> {
     // slider such as the shade's saturation bar moved in the meantime, its
     // saved value is the desktop look the user had before the tint.
     final saved = _savedGrade.read(ref.read(shellSettingsProvider));
-    final restore = saved.isEmpty ? _neutralGrade : _decodeGrade(saved);
+    var restore = saved.isEmpty ? _offGrade : _decodeGrade(saved);
+    if (_sameGrade(restore, _neutralGrade)) {
+      // Never clear the desktop look: going from a look to none rebuilds the
+      // output pools, and that rebuild can fail when CMA is tight.
+      restore = _offGrade;
+    }
     try {
       await bridge.writeColorGrade(grade: restore, save: true);
     } on Object catch (error) {
@@ -163,9 +185,8 @@ final class NightModeController extends Notifier<bool> {
 
   /// Notifier refs are not widget refs, so save plugin options through the
   /// settings controller directly.
-  void _save(PluginOption<Object> option, Object value) => ref
-      .read(shellSettingsProvider.notifier)
-      .setPluginOption(option.id, value);
+  void _save(PluginOption<Object> option, Object value) =>
+      ref.read(shellSettingsProvider.notifier).setPluginOption(option.id, value);
 }
 
 Map<String, Object> _normalizeGrade(Object? raw) {
@@ -187,11 +208,11 @@ Map<String, Object> _normalizeGrade(Object? raw) {
 }
 
 Map<String, Object> _decodeGrade(String saved) {
-  if (saved.isEmpty) return _neutralGrade;
+  if (saved.isEmpty) return _offGrade;
   try {
     return _normalizeGrade(jsonDecode(saved));
   } on FormatException {
-    return _neutralGrade;
+    return _offGrade;
   }
 }
 
