@@ -1,0 +1,22 @@
+name: denial_night_mode
+description: A control-centre tile that warms the screen for night use.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.47.5 <4.0.0'
+dependencies:
+  denial_flutter_sdk: '0.0.0'
+  denial_sdk: '0.0.0'
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.3.2
+  material_ui: ^1.4.0
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+denial_plugin:
+  schema: 1
+  name: Night mode
+  provides:
+    - contract: package:denial_flutter_sdk/dashboard.dart#ShellQuickTile
