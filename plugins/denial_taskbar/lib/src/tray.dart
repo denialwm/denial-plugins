@@ -89,21 +89,33 @@ class _TaskbarTrayState extends ConsumerState<TaskbarTray> {
         ),
         if (overflow.isNotEmpty) ...[
           const SizedBox(width: 4),
-          OverlayPortal.overlayChildLayoutBuilder(
-            controller: _portal,
-            overlayChildBuilder: (context, layout) =>
-                _buildFlyout(context, layout, bounds, overflow),
-            child: Semantics(
-              label: label,
-              expanded: _portal.isShowing,
-              child: IconButton(
-                focusNode: _buttonFocus,
-                onPressed: () => setState(_portal.toggle),
-                icon: Icon(
-                  _portal.isShowing
-                      ? Icons.keyboard_arrow_down
-                      : Icons.keyboard_arrow_up,
-                  color: taskbarForeground(context),
+          // A press anywhere else closes the flyout, on any output and on
+          // application windows, and still reaches what it lands on. The
+          // toggle, the flyout and the tray menus it opens count as inside.
+          ShellOutsidePressScope(
+            debugLabel: 'Taskbar tray flyout',
+            active: _portal.isShowing,
+            keyboardPolicy: ShellKeyboardPolicy.capture,
+            onOutsidePress: _close,
+            child: OverlayPortal.overlayChildLayoutBuilder(
+              controller: _portal,
+              overlayChildBuilder: (context, layout) =>
+                  _buildFlyout(context, layout, bounds, overflow),
+              child: ShellInputRegion(
+                debugLabel: 'Taskbar tray flyout toggle',
+                child: Semantics(
+                  label: label,
+                  expanded: _portal.isShowing,
+                  child: IconButton(
+                    focusNode: _buttonFocus,
+                    onPressed: () => setState(_portal.toggle),
+                    icon: Icon(
+                      _portal.isShowing
+                          ? Icons.keyboard_arrow_down
+                          : Icons.keyboard_arrow_up,
+                      color: taskbarForeground(context),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -138,45 +150,33 @@ class _TaskbarTrayState extends ConsumerState<TaskbarTray> {
     final services = ShellServicesScope.of(context);
     final colors = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(context.shellTheme.panelRadius);
-    return ShellInputRegion(
-      debugLabel: 'Taskbar tray flyout',
-      pointerPolicy: ShellPointerPolicy.fullScene,
-      keyboardPolicy: ShellKeyboardPolicy.capture,
-      child: Shortcuts(
-        shortcuts: const {
-          SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
+    return Shortcuts(
+      shortcuts: const {
+        SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
+      },
+      child: Actions(
+        actions: {
+          DismissIntent: CallbackAction<DismissIntent>(
+            onInvoke: (_) {
+              _close();
+              return null;
+            },
+          ),
         },
-        child: Actions(
-          actions: {
-            DismissIntent: CallbackAction<DismissIntent>(
-              onInvoke: (_) {
-                _close();
-                return null;
-              },
-            ),
-          },
-          child: Focus(
-            autofocus: true,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  // Dismiss on the press itself, before competing desktop
-                  // gestures or a client can change the release route. This
-                  // also handles secondary/middle clicks and touch presses.
-                  child: Listener(
-                    behavior: HitTestBehavior.opaque,
-                    onPointerDown: (_) => _close(),
-                    child: const ColoredBox(color: Colors.transparent),
+        child: Focus(
+          autofocus: true,
+          child: Stack(
+            children: [
+              Positioned(
+                right: layout.overlaySize.width - rightEdge,
+                bottom: layout.overlaySize.height - anchor.top + 8,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: maxWidth,
+                    maxHeight: maxHeight,
                   ),
-                ),
-                Positioned(
-                  right: layout.overlaySize.width - rightEdge,
-                  bottom: layout.overlaySize.height - anchor.top + 8,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxWidth: maxWidth,
-                      maxHeight: maxHeight,
-                    ),
+                  child: ShellInputRegion(
+                    debugLabel: 'Taskbar tray flyout',
                     child: ShellBackdropBlur(
                       blur: context.shellTheme.effectivePanelOpacity < 1,
                       separateChild: true,
@@ -205,8 +205,8 @@ class _TaskbarTrayState extends ConsumerState<TaskbarTray> {
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
