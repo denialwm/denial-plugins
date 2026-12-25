@@ -15,6 +15,7 @@ installing one does not enable all packages in this repository.
 | `denial_day_progress` | [`plugins/denial_day_progress`](plugins/denial_day_progress) | An example of a lock screen widget with its own setting. It shows how much of the day, week or year is over. |
 | `denial_focus_timer` | [`plugins/denial_focus_timer`](plugins/denial_focus_timer) | An example of one plugin in several places. A focus timer in the phone's quick settings and the desktop's dashboard. |
 | `denial_floating_apps` | [`plugins/denial_floating_apps`](plugins/denial_floating_apps) | An example of window rules. Apps you name in Settings open floating, outside the tiling layouts. |
+| `denial_dock` | [`plugins/denial_dock`](plugins/denial_dock) | A macOS-style dock: a glass pill of application icons on the bottom edge whose icons grow under the pointer. Reserves no work area, hides itself, and can be dragged into any order. |
 
 `plugins.yaml` is the discovery catalog used by Denial's Plugin Manager.
 It records Git sources and package paths. Dependencies and contribution metadata
@@ -25,7 +26,9 @@ belong in each package's `pubspec.yaml` and annotated Dart libraries.
 In Denial's Plugins app, find Taskbar in Discover, select it, and Apply.
 For direct Git installation, paste this repository URL and select the
 `plugins/denial_taskbar` package. The taskbar reserves the bottom edge beside
-the top bar's reservation, so both can stay.
+the top bar's reservation, so both can stay. The dock installs the same way with
+`plugins/denial_dock`; it reserves no work area and sits above windows, so it can
+be selected together with the taskbar.
 
 The CLI equivalent is:
 

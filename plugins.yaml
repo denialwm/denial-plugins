@@ -16,3 +16,5 @@ plugins:
     path: plugins/denial_focus_timer
   - git: https://github.com/denialwm/denial-plugins.git
     path: plugins/denial_floating_apps
+  - git: https://github.com/denialwm/denial-plugins.git
+    path: plugins/denial_dock
