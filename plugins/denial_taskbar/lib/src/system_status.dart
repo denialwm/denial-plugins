@@ -28,14 +28,23 @@ class TaskbarNetwork extends ConsumerWidget {
       network?.ssid ?? strings.notConnected,
       if (network != null) _percent(strings, network.strength / 100),
     ].join(', ');
+    // The dashboard holds the Wi-Fi controls; the plugin API has no Wi-Fi panel.
     return Semantics(
       label: label,
-      image: true,
+      button: true,
+      excludeSemantics: true,
       child: SizedBox(
         width: 44,
         height: 44,
-        child: Center(
-          child: WifiStatusIcon(
+        child: IconButton(
+          onPressed: services.openDashboard,
+          style: IconButton.styleFrom(
+            minimumSize: const Size.square(44),
+            shape: RoundedRectangleBorder(
+              borderRadius: context.shellTheme.borderRadius(4),
+            ),
+          ),
+          icon: WifiStatusIcon(
             active: network != null,
             strength: network?.strength ?? 0,
             color: taskbarForeground(context),
